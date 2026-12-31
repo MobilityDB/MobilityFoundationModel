@@ -52,7 +52,7 @@ CROSSDOMAIN=${CROSSDOMAIN:-0}
 UNITRAJ_COMMIT=8dbd123d3592e1f00e8461176d4489e4373739b8
 THESIS_COMMIT=8fc3ca2d49b957e1fff70ce7718b25b1342ad198
 MAIN_COMMIT=2490c45fadd76bc5d53922e434700003e0ad6973 MAIN_COMMIT_SHORT=2490c45
-RETRAINED_URL=https://github.com/MobilityDB/FoundationModel/releases/download/retrained-main-model/main_retrained.pt
+RETRAINED_URL=https://github.com/MobilityDB/MobilityFoundationModel/releases/download/retrained-main-model/main_retrained.pt
 RETRAINED_SHA256=471a13b8bfc31481df9dec92b233c53a752a27e0085eebf9495e9541ddbb4c9e
 export THESIS=$DATA/thesis-8fc3ca2 UNITRAJ=$DATA/UniTraj
 PSQL="psql -X -v ON_ERROR_STOP=1"
@@ -71,7 +71,7 @@ if [ ! -d "$THESIS" ]; then
   if git -C "$REPO" cat-file -e "$THESIS_COMMIT" 2> /dev/null; then
     git clone -q --no-checkout "$REPO" "$THESIS"
   else
-    git clone -q --no-checkout https://github.com/MobilityDB/FoundationModel "$THESIS"
+    git clone -q --no-checkout https://github.com/MobilityDB/MobilityFoundationModel "$THESIS"
   fi
 fi
 git -C "$THESIS" checkout -q "$THESIS_COMMIT"
@@ -79,7 +79,7 @@ git -C "$THESIS" checkout -q "$THESIS_COMMIT"
 git -C "$UNITRAJ" checkout -q "$UNITRAJ_COMMIT"
 MAIN_DIR=$DATA/thesis-$MAIN_COMMIT_SHORT   # the model code of the main model
 [ -d "$MAIN_DIR" ] || git clone -q --no-checkout "$THESIS" "$MAIN_DIR"
-git -C "$MAIN_DIR" fetch -q https://github.com/MobilityDB/FoundationModel "$MAIN_COMMIT" 2> /dev/null || true
+git -C "$MAIN_DIR" fetch -q https://github.com/MobilityDB/MobilityFoundationModel "$MAIN_COMMIT" 2> /dev/null || true
 git -C "$MAIN_DIR" checkout -q "$MAIN_COMMIT"
 MODEL_CKPT=$DATA/main_retrained.pt
 if [ ! -f "$MODEL_CKPT" ]; then
